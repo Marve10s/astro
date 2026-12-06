@@ -109,7 +109,7 @@ export async function computeFontFamiliesAssets({
 		for (const [key, value] of result.collectedFontsForMetricsByUniqueKey.entries()) {
 			fontAssets.collectedFontsForMetricsByUniqueKey.set(key, value);
 		}
-		fontAssets.preloads.push(...result.preloads);
+		fontAssets.preloads = result.preloads;
 	}
 
 	return { fontFamilyAssets: Array.from(fontFamilyAssetsByUniqueKey.values()), fontFileById };

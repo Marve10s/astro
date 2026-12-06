@@ -20,7 +20,13 @@ if (!data) {
 	});
 }
 
-const filteredPreloadData = filterPreloads(data.preloads, preload);
+const seenPreloads = new Set<string>();
+const filteredPreloadData = filterPreloads(data.preloads, preload)?.filter(({ url, type }) => {
+	const key = `${type}:${url}`;
+	if (seenPreloads.has(key)) return false;
+	seenPreloads.add(key);
+	return true;
+});
 ---
 
 <style set:html={data.css}></style>

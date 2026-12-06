@@ -45,17 +45,17 @@ export function collectFontAssetsFromFaces({
 
 			if (!fontFilesIds.has(id) && !fontFileById.has(id)) {
 				fontFileById.set(id, { url: originalUrl, init: font.meta?.init });
-				// We only collect the first URL to avoid preloading fallback sources (eg. we only
-				// preload woff2 if woff is available)
-				if (index === 0) {
-					preloads.push({
-						style: font.style,
-						subset: font.meta?.subset,
-						type: format.type,
-						url: source.url,
-						weight: renderFontWeight(font.weight),
-					});
-				}
+			}
+			// We only collect the first URL to avoid preloading fallback sources (eg. we only
+			// preload woff2 if woff is available)
+			if (index === 0) {
+				preloads.push({
+					style: font.style,
+					subset: font.meta?.subset,
+					type: format.type,
+					url: source.url,
+					weight: renderFontWeight(font.weight),
+				});
 			}
 
 			const collected: CollectedFontForMetrics = {

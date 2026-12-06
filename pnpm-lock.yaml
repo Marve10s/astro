@@ -3347,6 +3347,12 @@ importers:
         specifier: workspace:*
         version: link:../../..
 
+  packages/astro/test/fixtures/fonts-shared-preloads:
+    dependencies:
+      astro:
+        specifier: workspace:*
+        version: link:../../..
+
   packages/astro/test/fixtures/fontsource-package:
     dependencies:
       '@fontsource/monofett':

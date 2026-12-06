@@ -227,6 +227,35 @@ describe('astro fonts', () => {
 			});
 		});
 
+		describe('Shared font preloads', () => {
+			before(async () => {
+				fixture = await loadFixture({
+					root: './fixtures/fonts-shared-preloads/',
+					outDir: './dist/fonts-shared-preloads/',
+					cacheDir: './node_modules/.astro-test/fonts-shared-preloads/',
+				});
+				await fixture.build();
+			});
+
+			it('preloads shared binaries for each family and matching face without duplicate links', async () => {
+				const files = await readdir(new URL('./_astro/fonts/', fixture.config.outDir));
+				assert.equal(files.length, 1);
+				for (const page of ['body', 'title', 'weight', 'style', 'subset']) {
+					const html = await fixture.readFile('/' + page + '/index.html');
+					const $ = cheerio.load(html);
+					const links = $('link[rel=preload][as=font]');
+					assert.equal(links.length, 1, page);
+					assert.equal(links.attr('href'), '/_astro/fonts/' + files[0], page);
+					assert.equal(links.attr('type'), 'font/woff2', page);
+				}
+				for (const page of ['other-weight', 'other-style', 'other-subset', 'other-face']) {
+					const html = await fixture.readFile('/' + page + '/index.html');
+					const $ = cheerio.load(html);
+					assert.equal($('link[rel=preload][as=font]').length, 0, page);
+				}
+			});
+		});
+
 		describe('Cached font files', () => {
 			const cachedAt = new Date('2020-01-01T00:00:00Z');
 

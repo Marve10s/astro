@@ -1,0 +1,25 @@
+---
+import { Font } from 'astro:assets';
+
+export function getStaticPaths() {
+	return [
+		{ page: 'body', cssVariable: '--body', preload: true },
+		{ page: 'title', cssVariable: '--title', preload: true },
+		{ page: 'weight', cssVariable: '--title', preload: [{ weight: 700 }] },
+		{ page: 'style', cssVariable: '--title', preload: [{ style: 'italic' }] },
+		{ page: 'subset', cssVariable: '--title', preload: [{ subset: 'cyrillic' }] },
+		{ page: 'other-weight', cssVariable: '--title', preload: [{ weight: 800 }] },
+		{ page: 'other-style', cssVariable: '--title', preload: [{ style: 'oblique' }] },
+		{ page: 'other-subset', cssVariable: '--title', preload: [{ subset: 'greek' }] },
+		{
+			page: 'other-face',
+			cssVariable: '--title',
+			preload: [{ weight: 400, style: 'italic', subset: 'cyrillic' }],
+		},
+	].map(({ page, ...props }) => ({ params: { page }, props }));
+}
+
+const { cssVariable, preload } = Astro.props;
+---
+
+<Font cssVariable={cssVariable} preload={preload} />
