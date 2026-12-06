@@ -1,14 +1,7 @@
 import type { AstroLogger } from '../../../core/logger/core.js';
+import { WEIGHT_KEYWORDS } from '../constants.js';
 import type { FontResolver } from '../definitions.js';
 import type { FontProperties, ResolvedFontFamily } from '../types.js';
-
-/**
- * Keywords allowed by the `font-weight` descriptor, mapped to their numeric value.
- */
-const WEIGHT_KEYWORDS: Record<string, number> = {
-	normal: 400,
-	bold: 700,
-};
 
 /**
  * Parses a weight (eg. `"400"`, `"bold"` or the variable range `"100 900"`) into a
@@ -20,7 +13,7 @@ function parseWeightRange(weight: string): [number, number] | null {
 	if (parts.length === 0 || parts.length > 2) {
 		return null;
 	}
-	const values = parts.map((part) => WEIGHT_KEYWORDS[part] ?? Number(part));
+	const values = parts.map((part) => WEIGHT_KEYWORDS.get(part.toLowerCase()) ?? Number(part));
 	if (values.some((value) => !Number.isFinite(value))) {
 		return null;
 	}

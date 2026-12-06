@@ -24,6 +24,14 @@ export const RESOLVED_RUNTIME_FONT_FILE_URL_RESOLVER_VIRTUAL_MODULE_ID =
 export const ASSETS_DIR = 'fonts';
 export const CACHE_DIR = './fonts/';
 
+/**
+ * Keywords allowed by the `font-weight` descriptor, mapped to their numeric value.
+ */
+export const WEIGHT_KEYWORDS = new Map<string, number>([
+	['normal', 400],
+	['bold', 700],
+]);
+
 export const FONT_TYPES = ['woff2', 'woff', 'otf', 'ttf', 'eot'] as const;
 
 export const FONT_FORMATS: Array<{ type: FontType; format: string }> = [

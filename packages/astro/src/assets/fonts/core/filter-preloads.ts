@@ -1,3 +1,4 @@
+import { WEIGHT_KEYWORDS } from '../constants.js';
 import type { PreloadData, PreloadFilter } from '../types.js';
 
 export function filterPreloads(
@@ -48,6 +49,8 @@ function checkWeight(input: string, target: string): boolean {
 }
 
 function parseWeightRange(weight: string): [number, number] {
-	const [min, max = min] = weight.split(/\s+/).map((value) => Number.parseFloat(value));
+	const [min, max = min] = weight
+		.split(/\s+/)
+		.map((value) => WEIGHT_KEYWORDS.get(value.toLowerCase()) ?? Number.parseFloat(value));
 	return [min, max];
 }

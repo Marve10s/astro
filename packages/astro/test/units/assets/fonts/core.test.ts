@@ -2048,6 +2048,25 @@ describe('fonts core', () => {
 			);
 		});
 
+		it('matches normal and bold preload weights with their numeric equivalents', () => {
+			const files = ['normal', '400', 'NORMAL', 'bold', '700', 'Bold'].map((weight) => ({
+				weight,
+				url: `/${weight}.woff2`,
+				type: 'woff2' as const,
+				style: 'normal',
+				subset: undefined,
+			}));
+			const preloadedWeights = (weight: string | number) =>
+				filterPreloads(files, [{ weight }])?.map((file) => file.weight);
+
+			assert.deepStrictEqual(preloadedWeights('normal'), ['normal', '400', 'NORMAL']);
+			assert.deepStrictEqual(preloadedWeights('NORMAL'), ['normal', '400', 'NORMAL']);
+			assert.deepStrictEqual(preloadedWeights(400), ['normal', '400', 'NORMAL']);
+			assert.deepStrictEqual(preloadedWeights('bold'), ['bold', '700', 'Bold']);
+			assert.deepStrictEqual(preloadedWeights('Bold'), ['bold', '700', 'Bold']);
+			assert.deepStrictEqual(preloadedWeights(700), ['bold', '700', 'Bold']);
+		});
+
 		it('returns variable weight', () => {
 			assert.deepStrictEqual(
 				filterPreloads(
