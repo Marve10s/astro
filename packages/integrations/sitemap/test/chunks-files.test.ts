@@ -84,3 +84,41 @@ describe('Sitemap with chunked files', () => {
 		assert.ok(!pagesUrls.includes('http://example.com/blog/one/'));
 	});
 });
+
+it('writes every indexed file when a named chunk exceeds the entry limit', {
+	timeout: 30000,
+}, async () => {
+	const site = 'http://example.com';
+	const entryLimit = 10;
+	const urls = Array.from({ length: 53 }, (_, i) => `${site}/articles/${i + 1}/`);
+	const fixture = await loadFixture({
+		root: './fixtures/chunks/',
+		outDir: './temp/chunks-files-split/',
+		configFile: false,
+		site,
+		integrations: [
+			sitemap({
+				entryLimit,
+				customPages: urls,
+				filter: (url) => url.startsWith(`${site}/articles/`),
+				chunks: { articles: (item) => item },
+			}),
+		],
+	});
+	await fixture.build();
+
+	const index = await readXML(fixture.readFile('sitemap-index.xml'));
+	const indexUrls: string[] = index.sitemapindex.sitemap.map(
+		(entry: { loc: string[] }) => entry.loc[0],
+	);
+	assert.deepEqual(
+		indexUrls,
+		Array.from({ length: 6 }, (_, i) => `${site}/sitemap-articles-${i}.xml`),
+	);
+
+	for (const [i, indexUrl] of indexUrls.entries()) {
+		const child = await readXML(fixture.readFile(new URL(indexUrl).pathname));
+		const childUrls = child.urlset.url.map((entry: { loc: string[] }) => entry.loc[0]);
+		assert.deepEqual(childUrls, urls.slice(i * entryLimit, (i + 1) * entryLimit));
+	}
+});

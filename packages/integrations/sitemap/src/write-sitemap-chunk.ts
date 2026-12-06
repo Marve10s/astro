@@ -91,7 +91,8 @@ export async function writeSitemapChunk({
 		// Create a readable stream from this chunk's items
 		const dataStream = Readable.from(items);
 
-		// Write this chunk's sitemap(s)
+		// Drain the per-chunk index to avoid backpressure. The combined index is written below.
+		sitemapAndIndexStream.resume();
 		await promisify(pipeline)(dataStream, sitemapAndIndexStream);
 	}
 
